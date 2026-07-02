@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { withBase } from "../lib/format";
 
 interface Props {
   title?: string;
@@ -24,8 +25,8 @@ const nav = [
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+    <link rel="icon" href={withBase("/favicon.ico")} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
@@ -34,11 +35,11 @@ const nav = [
   <body>
     <header class="top">
       <div class="row">
-        <a class="logo" href="/"><span class="dot"></span>Property&nbsp;&amp;&nbsp;Freedom</a>
+        <a class="logo" href={withBase("/")}><span class="dot"></span>Property&nbsp;&amp;&nbsp;Freedom</a>
         <nav class="main">
-          {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+          {nav.map((item) => <a href={withBase(item.href)}>{item.label}</a>)}
         </nav>
-        <a class="donate" href="/#donate">Donate</a>
+        <a class="donate" href={withBase("/#donate")}>Donate</a>
       </div>
     </header>
 

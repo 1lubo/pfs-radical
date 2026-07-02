@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
-import { formatDate } from "../lib/format";
+import { formatDate, withBase } from "../lib/format";
 
 const posts = (await getCollection("posts")).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
@@ -11,7 +11,7 @@ const lead = posts[0];
 const span3 = posts.slice(1, 3);
 const span2 = posts.slice(3, 6);
 
-const href = (slug: string) => `/posts/${slug}/`;
+const href = (slug: string) => withBase(`/posts/${slug}/`);
 const cat = (p: (typeof posts)[number]) => p.data.categories[0] ?? "Essays";
 ---
 
@@ -38,7 +38,7 @@ const cat = (p: (typeof posts)[number]) => p.data.categories[0] ?? "Essays";
       <span class="cat">New Release</span>
       <h3>Rothbard at 100: A Tribute &amp; Assessment</h3>
       <p>Deluxe hardcover with gold foil, plus audiobook &amp; eBook. Presented in Porto, Portugal.</p>
-      <a class="mini" href="/#books">Pre-order →</a>
+      <a class="mini" href={withBase("/#books")}>Pre-order →</a>
     </div>
 
     {span3.map((post) => (
