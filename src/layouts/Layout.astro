@@ -1,0 +1,52 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "The Property & Freedom Society",
+  description = "Uncompromising Intellectual Radicalism — essays, dispatches, and the annual meeting of the Property & Freedom Society.",
+} = Astro.props;
+
+const nav = [
+  { label: "About", href: "/#about" },
+  { label: "Press", href: "/#press" },
+  { label: "Podcast", href: "/#podcast" },
+  { label: "Meetings", href: "/#meetings" },
+  { label: "Books", href: "/#books" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="top">
+      <div class="row">
+        <a class="logo" href="/"><span class="dot"></span>Property&nbsp;&amp;&nbsp;Freedom</a>
+        <nav class="main">
+          {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+        </nav>
+        <a class="donate" href="/#donate">Donate</a>
+      </div>
+    </header>
+
+    <slot />
+
+    <footer class="site">
+      <span>© {new Date().getFullYear()} The Property &amp; Freedom Society · Licensed CC BY 4.0</span>
+      <span>Donate (BTC): <code>17M9V6m5X5Da4vNM5wWLjzcHz9qF36FPk6</code></span>
+    </footer>
+  </body>
+</html>

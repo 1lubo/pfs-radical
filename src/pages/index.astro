@@ -1,0 +1,71 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import { formatDate } from "../lib/format";
+
+const posts = (await getCollection("posts")).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const lead = posts[0];
+const span3 = posts.slice(1, 3);
+const span2 = posts.slice(3, 6);
+
+const href = (slug: string) => `/posts/${slug}/`;
+const cat = (p: (typeof posts)[number]) => p.data.categories[0] ?? "Essays";
+---
+
+<Layout>
+  <section class="hero">
+    <p class="eyebrow">Uncompromising Intellectual Radicalism</p>
+    <h1>The Property &amp; Freedom Society</h1>
+    <p class="tag">Justly acquired private property. Freedom of contract and association.
+      Unconditional free trade. An outspoken distaste for politics and politicians.</p>
+    <div class="rule"></div>
+  </section>
+
+  <section class="grid">
+    {lead && (
+      <div class="cell lead">
+        <span class="cat">Feature · {cat(lead)}</span>
+        <h3><a href={href(lead.data.slug)}>{lead.data.title}</a></h3>
+        <p>{lead.data.excerpt}</p>
+        <span class="by">{lead.data.author} · {formatDate(lead.data.date)}</span>
+      </div>
+    )}
+
+    <div class="cell accentcell">
+      <span class="cat">New Release</span>
+      <h3>Rothbard at 100: A Tribute &amp; Assessment</h3>
+      <p>Deluxe hardcover with gold foil, plus audiobook &amp; eBook. Presented in Porto, Portugal.</p>
+      <a class="mini" href="/#books">Pre-order →</a>
+    </div>
+
+    {span3.map((post) => (
+      <div class="cell span3">
+        <span class="cat">{cat(post)}</span>
+        <h3><a href={href(post.data.slug)}>{post.data.title}</a></h3>
+        <p>{post.data.excerpt}</p>
+        <span class="by">{post.data.author} · {formatDate(post.data.date)}</span>
+      </div>
+    ))}
+
+    {span2.map((post) => (
+      <div class="cell span2">
+        <span class="cat">{cat(post)}</span>
+        <h3><a href={href(post.data.slug)}>{post.data.title}</a></h3>
+        <span class="by">{post.data.author} · {formatDate(post.data.date)}</span>
+      </div>
+    ))}
+  </section>
+
+  <div class="strip">
+    <div class="bar">
+      <p class="q">“Property does not exist because there are laws, but laws exist because there is property.” <b>— Bastiat</b></p>
+      <div class="subrow">
+        <input type="email" placeholder="Get new posts by email" aria-label="Email" />
+        <button type="button">Subscribe</button>
+      </div>
+    </div>
+  </div>
+</Layout>

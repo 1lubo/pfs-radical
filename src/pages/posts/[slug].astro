@@ -1,0 +1,33 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import { formatDate } from "../../lib/format";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("posts");
+  return posts.map((post) => ({
+    params: { slug: post.data.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { title, date, author, categories, tags, cover, body } = post.data;
+---
+
+<Layout title={`${title} — The Property & Freedom Society`} description={post.data.excerpt}>
+  <div class="article-wrap">
+    <a class="article-back" href="/">← All posts</a>
+    <article class="article">
+      <span class="cat">{categories[0] ?? "Essays"}</span>
+      <h1>{title}</h1>
+      <p class="by">By {author} · {formatDate(date)}</p>
+      {tags.length > 0 && <p class="tags">{tags.join(" · ")}</p>}
+      {cover && <img class="article-cover" src={cover} alt={title} />}
+      <div class="article-body" set:html={body} />
+    </article>
+    <div class="article-foot">
+      <a href="/">← Back to all posts</a>
+    </div>
+  </div>
+</Layout>
